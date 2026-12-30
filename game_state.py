@@ -17,6 +17,7 @@ class GameState:
         # Varibales for game stats
         self.moves = 0
         self.total_moves = 0
+        self.levels_completed = set()
         self.lives = 3
 
         # Variables for movements
@@ -191,6 +192,9 @@ class GameState:
 
         # Show score for completed level
         if self.game:
+            # Level numbers restart in each zone. Count each pair only once.
+            self.levels_completed.add((self.zone.current_zone_index, self.current_level))
+
             # Blit status bar
             self.zone_level.blit_status_bar(self)
             # Blit stars
@@ -229,7 +233,10 @@ class GameState:
             print(f'Your have made a total of {self.total_moves} successful moves!')
             # End game
             self.is_playing = False
-            if high_scores.is_high_score(self.total_moves):
+            # Players can start at a later level from the menu.
+            total_levels = sum(zone.no_of_zone_levels for zone in self.zone.zone)
+            finished_all_levels = len(self.levels_completed) == total_levels
+            if finished_all_levels and high_scores.is_high_score(self.total_moves):
                 initials = high_scores.get_initials()
                 high_scores.add_score(self.total_moves, initials)
 

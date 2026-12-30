@@ -276,6 +276,7 @@ class StartMenu:
                     self.game_state.is_playing = True
                     self.game_state.moves = 0
                     self.game_state.total_moves = 0
+                    self.game_state.levels_completed.clear()
                     self.game_state.lives = 3
                     return 'start_game'
 
